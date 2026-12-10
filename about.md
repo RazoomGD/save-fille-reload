@@ -1,3 +1,3 @@
-# Template Mod
+# Level Reloader
 
-Edit about.md to change this
+Reload levels without reloading the game

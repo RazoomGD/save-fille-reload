@@ -8,13 +8,13 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 	bool init(GJSearchObject* p0) {
 		if (!LevelBrowserLayer::init(p0)) return false;
 
-		auto menu = getChildByID("my-levels-menu");
+		auto menu = getChildByID("bottom-left-menu");
 		if (!menu) return true;
 		
 		// reload button
 		auto reloadBtnText = CCLabelBMFont::create("LOAD", "bigFont.fnt");
 		auto reloadBtnSpr = CircleButtonSprite::create(reloadBtnText);
-		reloadBtnSpr->setScale(0.8f);
+		reloadBtnSpr->setScale(0.575f);
 		auto reloadButton = CCMenuItemSpriteExtra::create(
 			reloadBtnSpr, this, menu_selector(MyLevelBrowserLayer::onReloadButton)
 		);
@@ -22,7 +22,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 		// save button
 		auto saveBtnText = CCLabelBMFont::create("SAVE", "bigFont.fnt");
 		auto saveBtnSpr = CircleButtonSprite::create(saveBtnText);
-		saveBtnSpr->setScale(0.8f);
+		saveBtnSpr->setScale(0.575f);
 		auto saveBtn = CCMenuItemSpriteExtra::create(
 			saveBtnSpr, this, menu_selector(MyLevelBrowserLayer::onSaveButton)
 		);
@@ -44,7 +44,7 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 
 	void onSaveButton(CCObject*) {
 		auto llm = LocalLevelManager::get();
-		llm->save();
+		llm->save(false);
 	}
 
 	
